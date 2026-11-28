@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title description">
+  <title id="title">Desarrollo de Software con IA</title>
+  <desc id="description">Una computadora con código, una aplicación visual y un símbolo de inteligencia artificial.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#326fd7"/>
+      <stop offset="1" stop-color="#5b67d8"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#173b6b"/>
+      <stop offset="1" stop-color="#0d2444"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#background)"/>
+  <circle cx="102" cy="90" r="46" fill="#ffd34f" opacity=".18"/>
+  <circle cx="700" cy="110" r="64" fill="#64d9e8" opacity=".16"/>
+  <path d="M45 382c92-67 158-48 230 7s164 67 250 9 154-48 230 4v98H45Z" fill="#265ab6" opacity=".45"/>
+
+  <g transform="translate(166 74)">
+    <rect width="468" height="292" rx="24" fill="#eef5ff"/>
+    <rect x="19" y="19" width="430" height="236" rx="13" fill="url(#screen)"/>
+    <circle cx="45" cy="44" r="7" fill="#ff716b"/>
+    <circle cx="67" cy="44" r="7" fill="#ffd34f"/>
+    <circle cx="89" cy="44" r="7" fill="#59d698"/>
+
+    <g transform="translate(46 73)">
+      <rect width="162" height="136" rx="12" fill="#1e4b84" stroke="#70deec" stroke-width="4"/>
+      <rect x="16" y="17" width="130" height="19" rx="6" fill="#70deec" opacity=".75"/>
+      <rect x="16" y="51" width="56" height="66" rx="8" fill="#326fd7"/>
+      <rect x="84" y="51" width="62" height="27" rx="7" fill="#ffd34f"/>
+      <rect x="84" y="90" width="62" height="27" rx="7" fill="#59d698"/>
+    </g>
+
+    <g transform="translate(250 68)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m35 44-25 23 25 23M111 44l25 23-25 23" stroke="#70deec" stroke-width="10"/>
+      <path d="m87 32-28 72" stroke="#ffd34f" stroke-width="9"/>
+      <path d="M26 132h104M26 157h74" stroke="#eef5ff" stroke-width="8" opacity=".85"/>
+    </g>
+
+    <g transform="translate(352 42)">
+      <circle cx="44" cy="44" r="39" fill="#ffd34f"/>
+      <path d="M44 22v44M22 44h44M29 29l30 30M59 29 29 59" stroke="#17365f" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+      <circle cx="44" cy="44" r="12" fill="#70deec" stroke="#17365f" stroke-width="5"/>
+      <path d="M44 0v-13M44 101V88M0 44h-13M101 44H88M13 13 3 3M85 85l10 10M75 13 85 3M13 75 3 85" stroke="#ffd34f" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <path d="M-35 292h538l-39 58H4Z" fill="#dbe8f7"/>
+    <path d="M187 292h96l20 27H167Z" fill="#a8bfdc"/>
+    <rect x="112" y="350" width="244" height="18" rx="9" fill="#17365f" opacity=".72"/>
+  </g>
+
+  <g transform="translate(58 322)">
+    <rect width="104" height="104" rx="25" fill="#65d9e8"/>
+    <path d="m66 28 19 24-19 24M38 28 19 52l19 24" fill="none" stroke="#17365f" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  </g>
+  <g transform="translate(638 322)">
+    <rect width="104" height="104" rx="25" fill="#ffd34f"/>
+    <path d="M28 31h48v42H28zM38 42h28M38 52h20M38 62h24" fill="none" stroke="#17365f" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  </g>
+</svg>

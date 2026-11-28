@@ -9,6 +9,8 @@ import {
   BarChart3,
   User,
   Check,
+  Award,
+  Code2,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SiteHeader } from '@/components/site-header'
@@ -139,6 +141,8 @@ export default async function CoursePage({
                 <p className="text-pretty leading-relaxed text-muted-foreground">
                   {course.description}
                 </p>
+                {!!course.requirements?.length && <div className="mt-5 rounded-2xl border border-primary/20 bg-primary/5 p-5"><h3 className="font-bold">Requisitos</h3><ul className="mt-2 space-y-2 text-sm text-muted-foreground">{course.requirements.map(item=><li key={item} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary"/>{item}</li>)}</ul></div>}
+                {!!course.technologies?.length && <div className="mt-5"><h3 className="flex items-center gap-2 font-bold"><Code2 className="h-5 w-5 text-primary"/>Tecnologías principales</h3><div className="mt-3 flex flex-wrap gap-2">{course.technologies.map(item=><span key={item} className="rounded-full bg-secondary px-3 py-1.5 text-sm font-semibold text-secondary-foreground">{item}</span>)}</div></div>}
               </div>
 
               <div>
@@ -159,7 +163,7 @@ export default async function CoursePage({
                 </ul>
               </div>
 
-              {course.modules.length > 0 && (
+              {course.modules.length > 0 && !course.curriculum?.length && (
                 <div>
                   <h2 className="mb-4 text-2xl font-extrabold text-foreground">
                     Temario
@@ -184,6 +188,26 @@ export default async function CoursePage({
                   </ol>
                 </div>
               )}
+
+              {!!course.curriculum?.length && <div>
+                <h2 className="mb-4 text-2xl font-extrabold text-foreground">Plan de estudios</h2>
+                <div className="space-y-4">{course.curriculum.map((module,index)=><details key={module.title} open={index===0} className="group rounded-2xl border border-border bg-card p-5">
+                  <summary className="cursor-pointer list-none font-bold text-card-foreground marker:hidden"><span className="flex items-center justify-between gap-4"><span>{module.title}</span><span aria-hidden className="text-primary transition group-open:rotate-45">+</span></span></summary>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{module.objective}</p>
+                  <div className="mt-5 space-y-3">{module.weeks.map(week=><details key={week.title} className="rounded-xl bg-secondary/60 p-4"><summary className="cursor-pointer font-semibold">{week.title}</summary><ul className="mt-3 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">{week.topics.map(topic=><li key={topic} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary"/>{topic}</li>)}</ul><p className="mt-4 rounded-lg bg-background p-3 text-sm"><strong>Actividad práctica:</strong> {week.activity}</p></details>)}</div>
+                  <p className="mt-5 border-t border-border pt-4 text-sm"><strong>Resultado:</strong> {module.result}</p>
+                </details>)}</div>
+              </div>}
+
+              {!!course.projects?.length && <div><h2 className="mb-4 text-2xl font-extrabold text-foreground">Proyectos que desarrollarás</h2><div className="grid gap-4 sm:grid-cols-2">{course.projects.map(project=><article key={project.title} className="rounded-2xl border border-border bg-card p-5"><h3 className="font-bold">{project.title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.detail}</p>{project.examples&&<div className="mt-3 flex flex-wrap gap-2">{project.examples.map(example=><span key={example} className="rounded-full bg-secondary px-2.5 py-1 text-xs">{example}</span>)}</div>}</article>)}</div></div>}
+
+              {!!course.audience?.length && <div><h2 className="mb-4 text-2xl font-extrabold text-foreground">¿Para quién es este curso?</h2><ul className="grid gap-3 sm:grid-cols-2">{course.audience.map(item=><li key={item} className="flex gap-3 rounded-xl bg-secondary/50 p-4 text-sm"><Check className="h-5 w-5 shrink-0 text-primary"/>{item}</li>)}</ul></div>}
+
+              {!!course.methodology?.length && <div><h2 className="mb-4 text-2xl font-extrabold text-foreground">Metodología y evaluación</h2><ul className="space-y-3">{course.methodology.map(item=><li key={item} className="flex gap-3 text-sm leading-relaxed text-muted-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary"/>{item}</li>)}</ul></div>}
+
+              {course.certificate && <div className="rounded-2xl border border-accent/40 bg-accent/10 p-6"><Award className="h-7 w-7 text-primary"/><h2 className="mt-3 text-xl font-extrabold">Certificación</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{course.certificate}</p></div>}
+
+              {!!course.faqs?.length && <div><h2 className="mb-4 text-2xl font-extrabold text-foreground">Preguntas frecuentes</h2><div className="space-y-3">{course.faqs.map(faq=><details key={faq.question} className="rounded-xl border border-border bg-card p-4"><summary className="cursor-pointer font-bold">{faq.question}</summary><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p></details>)}</div></div>}
             </div>
 
             {/* Tarjeta lateral */}

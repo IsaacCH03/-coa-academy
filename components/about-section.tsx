@@ -81,7 +81,7 @@ export function AboutSection() {
               <p className="text-sm text-primary-foreground/80">Estudiantes activos</p>
             </div>
             <div className="rounded-2xl bg-accent p-6 text-accent-foreground">
-              <p className="text-3xl font-extrabold">9</p>
+              <p className="text-3xl font-extrabold">10</p>
               <p className="text-sm">Cursos disponibles</p>
             </div>
             <div className="rounded-2xl bg-turquoise p-6 text-primary-foreground">

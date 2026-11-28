@@ -25,6 +25,19 @@ export type Course = {
   ctaHref?: string
   comingSoon?: boolean
   deliveryMode?: 'self_paced' | 'live_group'
+  technologies?: string[]
+  requirements?: string[]
+  curriculum?: {
+    title: string
+    objective: string
+    result: string
+    weeks: { title: string; topics: string[]; activity: string }[]
+  }[]
+  projects?: { title: string; detail: string; examples?: string[] }[]
+  audience?: string[]
+  methodology?: string[]
+  certificate?: string
+  faqs?: { question: string; answer: string }[]
 }
 
 export const courses: Course[] = [
@@ -147,6 +160,150 @@ export const courses: Course[] = [
       'Curso gratuito y autodidacta para aprender pensamiento computacional, algoritmos, diagramas de flujo y pseudocódigo.',
     ctaLabel: 'Entrar al curso',
     ctaHref: '/cursos/logica-de-programacion/inscripcion',
+  },
+  {
+    slug: 'desarrollo-de-software-con-ia',
+    catalogCategory: 'Fundamentos',
+    title: 'Desarrollo de Software con IA',
+    category: 'Fundamentos',
+    level: 'Principiante',
+    duration: '8 semanas',
+    lessons: 8,
+    modality: '100 % virtual · clases grabadas',
+    price: '₡10.000',
+    billing: 'por mes',
+    image: '/courses/desarrollo-software-ia.svg',
+    short:
+      'Crea aplicaciones modernas con Python y el apoyo de la inteligencia artificial. Transforma ideas en proyectos de software y soluciones digitales.',
+    detailShort:
+      'Aprende a transformar ideas en aplicaciones funcionales con Python, Flet, SQLite y la inteligencia artificial como asistente de desarrollo.',
+    description:
+      'Aprende a desarrollar aplicaciones modernas, funcionales y organizadas utilizando Python y herramientas de inteligencia artificial como apoyo durante todo el proceso. Mediante proyectos progresivos aprenderás a planificar soluciones, diseñar interfaces con Flet, implementar funcionalidades, trabajar con SQLite, conectar APIs, automatizar tareas y corregir errores. No necesitas conocimientos previos: el enfoque no es entrenar modelos de IA, sino utilizarla responsablemente para planificar, desarrollar, revisar y mejorar software.',
+    learn: [
+      'Transformar ideas en proyectos de software y definir sus funcionalidades.',
+      'Utilizar inteligencia artificial como asistente y formular prompts efectivos.',
+      'Diseñar interfaces modernas con Python y Flet.',
+      'Crear formularios, menús, tablas y paneles administrativos.',
+      'Separar interfaz, lógica y almacenamiento mediante una arquitectura organizada.',
+      'Implementar operaciones CRUD y bases de datos con SQLite.',
+      'Conectar aplicaciones con APIs y servicios externos.',
+      'Automatizar tareas y generar reportes en Excel y PDF.',
+      'Identificar errores, probar funcionalidades y mejorar código generado con IA.',
+      'Introducirse en Git y GitHub y preparar proyectos funcionales.',
+    ],
+    modules: [
+      {
+        title: 'Desarrollo de aplicaciones con inteligencia artificial',
+        detail: 'De la idea inicial a una aplicación con interfaz, lógica, almacenamiento y reportes.',
+      },
+      {
+        title: 'Integración, automatización y desarrollo de software',
+        detail: 'APIs, automatización, pruebas, control de versiones, distribución y proyecto final.',
+      },
+    ],
+    curriculum: [
+      {
+        title: 'Módulo 1: Desarrollo de aplicaciones con inteligencia artificial',
+        objective: 'Transformar una idea en una aplicación funcional utilizando inteligencia artificial, Python, interfaces modernas y almacenamiento de información.',
+        result: 'Habrás recorrido el proceso desde una idea inicial hasta una aplicación con interfaz, lógica, almacenamiento y reportes.',
+        weeks: [
+          {
+            title: 'Semana 1: Introducción al desarrollo de software con IA',
+            topics: ['Desarrollo de software asistido por IA', 'Ideas, requisitos y funcionalidades', 'Ingeniería de prompts', 'Planificación por etapas', 'Introducción a Python y Flet'],
+            activity: 'Crear una primera aplicación visual con interfaz principal, navegación básica y componentes interactivos.',
+          },
+          {
+            title: 'Semana 2: Diseño de interfaces modernas con IA',
+            topics: ['Fundamentos de interfaces', 'Componentes visuales de Flet', 'Formularios, tablas y navegación', 'Paneles administrativos', 'Eventos y funcionalidades'],
+            activity: 'Construir la interfaz de un sistema administrativo con dashboard, menú, formularios y secciones.',
+          },
+          {
+            title: 'Semana 3: Lógica, arquitectura y almacenamiento',
+            topics: ['Organización en archivos Python', 'Separación de interfaz, lógica y datos', 'Validación', 'SQLite', 'Operaciones CRUD', 'Revisión de código generado por IA'],
+            activity: 'Incorporar un módulo de productos para registrar, consultar, modificar y eliminar información.',
+          },
+          {
+            title: 'Semana 4: Integración de funcionalidades y automatización',
+            topics: ['Integración del proyecto', 'Búsquedas y filtros', 'Cálculos automáticos', 'Reportes en Excel y PDF', 'Manejo de errores', 'Pruebas funcionales'],
+            activity: 'Completar un sistema administrativo con gestión de información, consultas, filtros y reportes.',
+          },
+        ],
+      },
+      {
+        title: 'Módulo 2: Integración, automatización y desarrollo de software',
+        objective: 'Ampliar las aplicaciones mediante servicios externos, automatización, pruebas y preparación para su distribución.',
+        result: 'Habrás desarrollado un proyecto funcional que demuestre los conocimientos adquiridos, con un alcance acorde con los recursos y capacidades del participante.',
+        weeks: [
+          {
+            title: 'Semana 5: APIs y comunicación cliente-servidor',
+            topics: ['Cliente y servidor', 'HTTP, GET y POST', 'JSON', 'Consumo de APIs con Requests', 'Errores de conexión', 'Datos externos en Flet'],
+            activity: 'Desarrollar una aplicación que consulte una API pública y presente los resultados en una interfaz visual.',
+          },
+          {
+            title: 'Semana 6: Automatización y herramientas inteligentes',
+            topics: ['Automatización con Python', 'Procesamiento de archivos', 'Resultados automáticos', 'Operaciones desde interfaces', 'Introducción conceptual a agentes de IA', 'Uso responsable y supervisión'],
+            activity: 'Construir una herramienta visual para procesar archivos, realizar cálculos o generar reportes automáticamente.',
+          },
+          {
+            title: 'Semana 7: Pruebas, depuración y distribución',
+            topics: ['Depuración asistida por IA', 'Mensajes de error', 'Pruebas funcionales', 'Dependencias', 'Git y GitHub', 'Distribución y ejecutables'],
+            activity: 'Revisar una aplicación, corregir errores, comprobar funcionalidades y preparar una versión distribuible cuando el entorno lo permita.',
+          },
+          {
+            title: 'Semana 8: Proyecto final de desarrollo de software con IA',
+            topics: ['Planificación final', 'Integración de módulos', 'Mejoras con IA', 'Experiencia de usuario', 'Documentación', 'Entrega y presentación'],
+            activity: 'Finalizar y presentar una aplicación funcional de acuerdo con los intereses y capacidades del estudiante.',
+          },
+        ],
+      },
+    ],
+    projects: [
+      {
+        title: 'Sistema administrativo',
+        detail: 'Aplicación con interfaz moderna, navegación, formularios, operaciones CRUD, almacenamiento con SQLite y generación de reportes.',
+      },
+      {
+        title: 'Aplicación conectada a servicios externos',
+        detail: 'Herramienta que consume información de una API externa y presenta los resultados mediante una interfaz gráfica.',
+      },
+      {
+        title: 'Proyecto final personalizado',
+        detail: 'Construcción, adaptación o ampliación de una aplicación funcional con acompañamiento del profesor y apoyo de herramientas de IA.',
+        examples: ['Inventarios', 'Gestión de servicios', 'Cotizaciones', 'Herramientas administrativas', 'Automatización', 'Aplicaciones conectadas a APIs'],
+      },
+    ],
+    audience: [
+      'Personas principiantes que desean introducirse en el desarrollo de software.',
+      'Personas sin conocimientos previos de Python.',
+      'Estudiantes con fundamentos que desean construir aplicaciones más completas.',
+      'Emprendedores interesados en crear herramientas digitales para sus negocios.',
+      'Personas interesadas en desarrollar aplicaciones con apoyo de IA.',
+      'Personas que desean automatizar tareas y procesos.',
+    ],
+    methodology: [
+      'Clases virtuales grabadas con explicaciones accesibles y demostraciones prácticas.',
+      'Programación asistida por IA, prompts estructurados y desarrollo guiado de aplicaciones.',
+      'Pruebas, corrección de errores, personalización y mejora progresiva de proyectos.',
+      'Evaluación práctica basada en participación, avances y demostración de funcionalidades, sin sustituir la comprensión y supervisión del estudiante.',
+    ],
+    requirements: ['No requiere conocimientos previos de programación.'],
+    technologies: ['Python', 'Flet', 'SQLite', 'APIs', 'Git', 'GitHub', 'Inteligencia artificial'],
+    certificate: 'Certificado de participación al finalizar, sujeto al cumplimiento de los requisitos establecidos.',
+    faqs: [
+      { question: '¿Necesito saber programar?', answer: 'No. Está dirigido tanto a personas que comienzan desde cero como a quienes ya tienen conocimientos básicos.' },
+      { question: '¿Necesito haber llevado Python Nivel 1?', answer: 'No. Es un curso independiente y no requiere haber completado otros cursos de COA.' },
+      { question: '¿Es lo mismo que Python Nivel 1?', answer: 'No. Python Nivel 1 se enfoca en fundamentos del lenguaje y lógica; este curso se enfoca en construir aplicaciones funcionales utilizando IA como apoyo.' },
+      { question: '¿Aprenderé a crear modelos de inteligencia artificial?', answer: 'No se entrenan modelos de IA. Aprenderás a utilizar herramientas de inteligencia artificial como asistentes durante el desarrollo de software.' },
+      { question: '¿Las clases quedan grabadas?', answer: 'Sí. Las sesiones son virtuales y quedan grabadas para su posterior consulta.' },
+      { question: '¿Cuánto dura el curso?', answer: 'Dos meses, distribuidos en ocho sesiones de dos horas, para un total de 16 horas.' },
+      { question: '¿Recibiré un certificado?', answer: 'Sí. Se entrega un certificado de participación sujeto al cumplimiento de los requisitos establecidos.' },
+      { question: '¿Cuál es el precio?', answer: '₡10.000 mensuales durante dos meses.' },
+    ],
+    instructor: 'Evelio Chevez Powell',
+    seoTitle: 'Desarrollo de Software con IA | C.O.A.',
+    seoDescription: 'Curso virtual para aprender a crear aplicaciones con Python, Flet, SQLite e inteligencia artificial como asistente de desarrollo.',
+    whatsappMessage: 'Hola, completé mi inscripción a Desarrollo de Software con IA y deseo confirmar el proceso.',
+    deliveryMode: 'live_group',
   },
   {
     slug: 'desarrollo-web-moderno',

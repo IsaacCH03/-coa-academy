@@ -365,4 +365,5 @@ export const certificados: Certificado[] = [
     fechaEmision: '10/11/2026',
     estado: 'valido',
   },
+  
 ]

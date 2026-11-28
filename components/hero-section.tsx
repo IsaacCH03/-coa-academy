@@ -67,7 +67,7 @@ export function HeroSection() {
               <p>Inscritos</p>
             </div>
             <div>
-              <p className="text-xl font-bold text-primary-foreground">9</p>
+              <p className="text-xl font-bold text-primary-foreground">10</p>
               <p>Cursos</p>
             </div>
             <div className="flex items-center gap-1">

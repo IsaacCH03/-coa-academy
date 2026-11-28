@@ -38,4 +38,11 @@ describe('successful enrollment navigation', () => {
     expect(insert).toHaveBeenCalledWith({ student_id: 'u1', course_id: 'c1' })
     expect(from).not.toHaveBeenCalledWith('live_group_members')
   })
+
+  it('registra Desarrollo de Software con IA sin crear ni asignar un grupo', async () => {
+    const form = new FormData(); form.set('slug', 'desarrollo-de-software-con-ia')
+    await expect(enrollInCourseAction(initialEnrollmentState, form)).rejects.toThrow('REDIRECT:/inscripcion/desarrollo-de-software-con-ia?estado=inscrito')
+    expect(insert).toHaveBeenCalledWith({ student_id: 'u1', course_id: 'c1' })
+    expect(from).not.toHaveBeenCalledWith('live_group_members')
+  })
 })

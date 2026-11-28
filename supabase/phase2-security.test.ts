@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const sql = readFileSync(new URL('./migrations/20260923000000_phase2_courses_enrollments.sql', import.meta.url), 'utf8')
+const softwareAiCourseSql = readFileSync(new URL('./migrations/20261127000000_add_software_development_with_ai_course.sql', import.meta.url), 'utf8')
 const courseSource = readFileSync(new URL('../lib/courses.ts', import.meta.url), 'utf8')
 
 describe('contrato de seguridad de cursos y matrículas', () => {
@@ -31,10 +32,10 @@ describe('contrato de seguridad de cursos y matrículas', () => {
     expect(sql).not.toMatch(/grant\s+select[^;]*profiles[^;]*to anon/i)
   })
 
-  it('siembra exactamente los cursos definidos en el catálogo actual', () => {
+  it('registra mediante migraciones todos los cursos definidos en el catálogo actual', () => {
     const catalogSlugs = [...courseSource.matchAll(/slug: '([^']+)'/g)].map((match) => match[1]).sort()
     const seedSection = sql.slice(sql.indexOf('insert into public.courses'))
-    const seedSlugs = [...seedSection.matchAll(/'([a-z0-9]+(?:-[a-z0-9]+)*)',\s*'[^']*',\s*'(?:published|draft)'/g)].map((match) => match[1]).sort()
+    const seedSlugs = [...`${seedSection}\n${softwareAiCourseSql}`.matchAll(/'([a-z0-9]+(?:-[a-z0-9]+)*)',\s*'[^']*',\s*'(?:published|draft)'/g)].map((match) => match[1]).sort()
     expect(seedSlugs).toEqual(catalogSlugs)
   })
 })
