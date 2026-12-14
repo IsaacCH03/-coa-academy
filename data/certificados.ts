@@ -510,4 +510,12 @@ export const certificados: Certificado[] = [
     fechaEmision: '18/12/2026',
     estado: 'valido',
   },
+   {
+    codigo: 'COA-PYI-2026-0004',
+    nombre: 'Starlyn Carvajal Barrera',
+    curso: 'Python Intermedio',
+    modalidad: 'Virtual',
+    fechaEmision: '18/12/2026',
+    estado: 'valido',
+  },
 ]
